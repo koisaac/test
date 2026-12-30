@@ -1,0 +1,13 @@
+name: sb-research
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - setuptools
+  - wheel
+  - pip:
+      - -r requirements.txt
+variables:
+  PYTHONNOUSERSITE: "1"

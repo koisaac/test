@@ -1,0 +1,223 @@
+{
+  "seed": 100425,
+  "policy": "eco_pi",
+  "steps_per_scenario": 336,
+  "checkpoint_interval": 12,
+  "seconds": {
+    "before": 198.95829719999892,
+    "after": 79.18661050000082
+  },
+  "speedup": 2.512524477859762,
+  "reduction_percent": 60.199392729824154,
+  "excluded_csv_columns": [
+    "policy_ms"
+  ],
+  "excluded_summary_fields": [
+    "seconds_per_step",
+    "avg_policy_ms"
+  ],
+  "scenarios": {
+    "atlanta_1": {
+      "summary_differences": [],
+      "summary": {
+        "policy": "eco_pi",
+        "total_reward": -6.663804609175713,
+        "total_steps": 336,
+        "avg_reward": -0.019832751813022957,
+        "avg_occupancy": 4.193452380952381,
+        "avg_zone_temp": 292.6978416442748,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2,
+        "total_normalized_productivity_regret": -0.6671699804719537,
+        "total_normalized_energy_cost": 9.708875795273343,
+        "total_normalized_carbon_emission": 21.608637416138663,
+        "electricity_kwh": 86.06134828658898,
+        "natural_gas_kwh": 2610.843299173991,
+        "total_energy_kwh": 2696.904647460579,
+        "violation_zone_minutes": 2445,
+        "occupied_violation_zone_minutes": 645,
+        "violation_person_minutes": 645,
+        "violation_zone_degree_minutes": 1381.3356018066406,
+        "building": "seed_100425",
+        "weather": "atlanta_1",
+        "requested_steps": 336
+      },
+      "tables": {
+        "actions.csv": {
+          "rows": 336,
+          "before_sha256": "3cadba94e91b84713095278997edacef70bb8d0c378c285a5e7b61a6ad65db58",
+          "after_sha256": "3cadba94e91b84713095278997edacef70bb8d0c378c285a5e7b61a6ad65db58",
+          "matches_original_prefix": true
+        },
+        "ahus.csv": {
+          "rows": 2016,
+          "before_sha256": "6ac5ce531484140842e2a8a5e7779e0e9ca13c03d6bbe46f78291b4537e8c695",
+          "after_sha256": "6ac5ce531484140842e2a8a5e7779e0e9ca13c03d6bbe46f78291b4537e8c695",
+          "matches_original_prefix": true
+        },
+        "ahu_log.csv": {
+          "rows": 336,
+          "before_sha256": "52e7484bbeb19142d8ae65d3e85fd750318275f308e2294daefa5b3bffcec116",
+          "after_sha256": "52e7484bbeb19142d8ae65d3e85fd750318275f308e2294daefa5b3bffcec116",
+          "matches_original_prefix": true
+        },
+        "decisions.csv": {
+          "rows": 336,
+          "before_sha256": "bddda0e679f6530b37c6f49f32662d8e804402b801418657da4cee6d9c30c78a",
+          "after_sha256": "bddda0e679f6530b37c6f49f32662d8e804402b801418657da4cee6d9c30c78a",
+          "matches_original_prefix": true
+        },
+        "native_actions.csv": {
+          "rows": 336,
+          "before_sha256": "865e46b1410f5c69b78003f7b37167d1984548e4a483325c42c076f1f7c71e2f",
+          "after_sha256": "865e46b1410f5c69b78003f7b37167d1984548e4a483325c42c076f1f7c71e2f",
+          "matches_original_prefix": true
+        },
+        "observations.csv": {
+          "rows": 337,
+          "before_sha256": "25672d39cb9c4f0c54964a82ce8ac2b31655423312d9f01ad76f4b56f1430643",
+          "after_sha256": "25672d39cb9c4f0c54964a82ce8ac2b31655423312d9f01ad76f4b56f1430643",
+          "matches_original_prefix": true
+        },
+        "reward_components.csv": {
+          "rows": 336,
+          "before_sha256": "9e34e33f9bb7424c357f1ebe43f4b86e7c3aec170defd4d0b0f488ec44660de1",
+          "after_sha256": "9e34e33f9bb7424c357f1ebe43f4b86e7c3aec170defd4d0b0f488ec44660de1",
+          "matches_original_prefix": true
+        },
+        "timeseries.csv": {
+          "rows": 336,
+          "before_sha256": "a4bee2f72d9821230c682e33a136819b40969eef6cfcd2812f9cb94aea90ec24",
+          "after_sha256": "a4bee2f72d9821230c682e33a136819b40969eef6cfcd2812f9cb94aea90ec24",
+          "matches_original_prefix": true
+        },
+        "transitions.csv": {
+          "rows": 336,
+          "before_sha256": "8558dfb10b37394bd0ba08449916586b19ff4555a98886ba8674fe017b715764",
+          "after_sha256": "8558dfb10b37394bd0ba08449916586b19ff4555a98886ba8674fe017b715764",
+          "matches_original_prefix": true
+        },
+        "vavs.csv": {
+          "rows": 20160,
+          "before_sha256": "8833b32e8f41d51a7efac24a2361c74dcc1deed370d5893aad8517b61b2fe5e1",
+          "after_sha256": "8833b32e8f41d51a7efac24a2361c74dcc1deed370d5893aad8517b61b2fe5e1",
+          "matches_original_prefix": true
+        },
+        "zones.csv": {
+          "rows": 20160,
+          "before_sha256": "9104d929aff383ce15137948c26acfa7320eebeab1e887f391809d87267f00b6",
+          "after_sha256": "9104d929aff383ce15137948c26acfa7320eebeab1e887f391809d87267f00b6",
+          "matches_original_prefix": true
+        },
+        "zone_summary.csv": {
+          "rows": 60,
+          "before_sha256": "358b90944e3fc8abe7857af979026a7ce0a3f2f4413a21c1b132b03b654bc6e9",
+          "after_sha256": "358b90944e3fc8abe7857af979026a7ce0a3f2f4413a21c1b132b03b654bc6e9",
+          "matches_original_prefix": null
+        }
+      }
+    },
+    "denver_1": {
+      "summary_differences": [],
+      "summary": {
+        "policy": "eco_pi",
+        "total_reward": -5.771216664506937,
+        "total_steps": 336,
+        "avg_reward": -0.017176240072937315,
+        "avg_occupancy": 0,
+        "avg_zone_temp": 291.2141791735759,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2,
+        "total_normalized_productivity_regret": 0,
+        "total_normalized_energy_cost": 8.952280861354666,
+        "total_normalized_carbon_emission": 19.90380252800969,
+        "electricity_kwh": 70.32432481404146,
+        "natural_gas_kwh": 2413.5938123372393,
+        "total_energy_kwh": 2483.918137151281,
+        "violation_zone_minutes": 20580,
+        "occupied_violation_zone_minutes": 0,
+        "violation_person_minutes": 0,
+        "violation_zone_degree_minutes": 46423.4651184082,
+        "building": "seed_100425",
+        "weather": "denver_1",
+        "requested_steps": 336
+      },
+      "tables": {
+        "actions.csv": {
+          "rows": 336,
+          "before_sha256": "0b14098b45c775c94612b54d4e5e29533ada84ccd1affb8d12c7c134c8b209e2",
+          "after_sha256": "0b14098b45c775c94612b54d4e5e29533ada84ccd1affb8d12c7c134c8b209e2",
+          "matches_original_prefix": true
+        },
+        "ahus.csv": {
+          "rows": 2016,
+          "before_sha256": "130b2adda48a82c53bbd6a90ec9ce042ed2ba1abdf6ec3b09cc408e4d0c3cead",
+          "after_sha256": "130b2adda48a82c53bbd6a90ec9ce042ed2ba1abdf6ec3b09cc408e4d0c3cead",
+          "matches_original_prefix": true
+        },
+        "ahu_log.csv": {
+          "rows": 336,
+          "before_sha256": "43b201be312c59628a6a38c4c92b003d9423471f68a59a2b85f0e6aa5a6d5cd5",
+          "after_sha256": "43b201be312c59628a6a38c4c92b003d9423471f68a59a2b85f0e6aa5a6d5cd5",
+          "matches_original_prefix": true
+        },
+        "decisions.csv": {
+          "rows": 336,
+          "before_sha256": "823640dcd937b25032403097f2a6393bf20b44c0e4d498296524d25262d5802d",
+          "after_sha256": "823640dcd937b25032403097f2a6393bf20b44c0e4d498296524d25262d5802d",
+          "matches_original_prefix": true
+        },
+        "native_actions.csv": {
+          "rows": 336,
+          "before_sha256": "fbbb805c151e914a320529393af34c4d31437cf47ea82de688d2031857015a93",
+          "after_sha256": "fbbb805c151e914a320529393af34c4d31437cf47ea82de688d2031857015a93",
+          "matches_original_prefix": true
+        },
+        "observations.csv": {
+          "rows": 337,
+          "before_sha256": "a8b3d4b7df8c4f10df629bbfb6ed61785394100b2c77e3a69847008074cf6054",
+          "after_sha256": "a8b3d4b7df8c4f10df629bbfb6ed61785394100b2c77e3a69847008074cf6054",
+          "matches_original_prefix": true
+        },
+        "reward_components.csv": {
+          "rows": 336,
+          "before_sha256": "ebf381dfeb4e8fb9c1a4ceb171238d15c947af3f980d8eb4b136fc8961b9bf8e",
+          "after_sha256": "ebf381dfeb4e8fb9c1a4ceb171238d15c947af3f980d8eb4b136fc8961b9bf8e",
+          "matches_original_prefix": true
+        },
+        "timeseries.csv": {
+          "rows": 336,
+          "before_sha256": "084992156e7e49b8d917249aeb02b2f377d012915c7d82d0bd4891d493044fb6",
+          "after_sha256": "084992156e7e49b8d917249aeb02b2f377d012915c7d82d0bd4891d493044fb6",
+          "matches_original_prefix": true
+        },
+        "transitions.csv": {
+          "rows": 336,
+          "before_sha256": "c8c62944b76ba1ffa6601f631ad92048f340de67b8183411c8c80a98c31e7844",
+          "after_sha256": "c8c62944b76ba1ffa6601f631ad92048f340de67b8183411c8c80a98c31e7844",
+          "matches_original_prefix": true
+        },
+        "vavs.csv": {
+          "rows": 20160,
+          "before_sha256": "ad2e337bd9fe1bc961030c2a1e9efa1e77e52b2b2a302f5e466255ba12f58533",
+          "after_sha256": "ad2e337bd9fe1bc961030c2a1e9efa1e77e52b2b2a302f5e466255ba12f58533",
+          "matches_original_prefix": true
+        },
+        "zones.csv": {
+          "rows": 20160,
+          "before_sha256": "56e3dad7dc2440221c41507005d01072d8a63178e5e9938a76a3d74dd37cf4ce",
+          "after_sha256": "56e3dad7dc2440221c41507005d01072d8a63178e5e9938a76a3d74dd37cf4ce",
+          "matches_original_prefix": true
+        },
+        "zone_summary.csv": {
+          "rows": 60,
+          "before_sha256": "83c99d8fe0a22f9fc1f9d49b6c41b2b799d768109289339bbfc8582abcc9da75",
+          "after_sha256": "83c99d8fe0a22f9fc1f9d49b6c41b2b799d768109289339bbfc8582abcc9da75",
+          "matches_original_prefix": null
+        }
+      }
+    }
+  }
+}

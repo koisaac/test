@@ -1,0 +1,26 @@
+# Python 3.12. The simulator is imported from neurips-2026-smart-buildings/.
+# Simulation, scenario generation, Parquet input and checkpointing
+absl-py==1.4.0
+gin-config==0.5.0
+gymnasium==1.2.0
+holidays==0.95
+llvmlite==0.43.0
+numba==0.60.0
+numpy==2.0.2
+pandas==2.3.3
+protobuf==5.29.5
+pyarrow==23.0.1
+pytz==2025.2
+PyYAML==6.0.3
+scipy==1.16.3
+tqdm==4.67.3
+
+# Geometry, rendering and simulator utilities
+opencv-python-headless==4.13.0.92 ; sys_platform == "linux"
+opencv-python==4.13.0.92 ; sys_platform != "linux"
+ImageIO==2.37.3
+matplotlib==3.10.0
+pillow==11.3.0
+plotly==5.24.1
+scikit-learn==1.6.1
+seaborn==0.13.2

@@ -1,0 +1,12 @@
+# python make_scenario.py --config configs/seed_100425_all_weather.yaml --output-dir scenarios/reproduction
+# Materials follow the study CSV and medium_concrete defaults.
+seed: 100425
+construction: medium_concrete
+weather: [
+  atlanta_1, atlanta_2, atlanta_3, atlanta_4, atlanta_5, atlanta_6, atlanta_7, atlanta_8,
+  denver_1, denver_2, denver_3, denver_4, denver_5, denver_6, denver_7, denver_8,
+  fairbanks_1, fairbanks_2, fairbanks_3, fairbanks_4, fairbanks_5, fairbanks_6, fairbanks_7, fairbanks_8,
+  minneapolis_1, minneapolis_2, minneapolis_3, minneapolis_4, minneapolis_5, minneapolis_6, minneapolis_7, minneapolis_8,
+  phoenix_1, phoenix_2, phoenix_3, phoenix_4, phoenix_5, phoenix_6, phoenix_7, phoenix_8,
+  singapore_1, singapore_2, singapore_3, singapore_4, singapore_5, singapore_6, singapore_7, singapore_8
+]

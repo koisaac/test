@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Thermal Lab · 빌딩 실험 대시보드</title>
+<link rel="icon" href="data:,"><style>/*STYLE*/</style></head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103545"/><path fill="#38d8bc" d="M7 26V13l6-3v16zm8 0V7l6-3v22z"/><path fill="#fff" d="M23 26V13l6 3v10z"/></svg>Thermal Lab</div>
+<nav><a href="#overview">실험 개요</a><a href="#time">시계열</a><a id="roomLink" href="#rooms">방별 온도</a><a href="#list">결과표</a></nav>
+<div class="right"><span id="updated"></span><button id="refresh" title="새로고침" aria-label="새로고침">↻</button></div>
+</div></header>
+<main class="wrap" id="overview">
+<section class="intro flex"><div><h1>빌딩 실험 대시보드</h1><div class="sub" id="sub">결과를 불러오는 중…</div></div>
+<div class="tools"><select id="run" aria-label="실험 선택"></select>
+<button class="primary" id="download"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> CSV 저장</button></div></section>
+<div id="error" role="alert" hidden></div>
+<div id="content" hidden>
+<section class="stats" id="stats"></section>
+<div class="compare">
+<section class="card">
+<div class="flex"><h2>기후별 성능 비교</h2>
+<select id="metric" aria-label="비교 지표"><option value="avg_reward">평균 보상</option><option value="total_energy_kwh">에너지 사용량 (kWh)</option><option value="occupied_violation_zone_minutes">재실 온도 이탈 (구역·h)</option><option value="avg_zone_temp">평균 실내 온도 (°C)</option><option value="avg_policy_ms">정책 실행 시간 (ms)</option></select></div>
+<div class="scroll"><div id="matrix"></div></div>
+<div class="flex key"><div id="scale"></div><div id="statuses"></div></div>
+</section>
+<section class="card focus" id="focus"></section>
+</div>
+<section class="card" id="time">
+<div class="flex"><div class="tools"><h2>시계열 분석</h2><span id="caption"></span></div>
+<div class="tools"><div class="seg" id="measure"><button data-v="temp">평균 온도</button><button data-v="rooms">방별 온도</button><button data-v="energy">에너지</button><button data-v="reward">보상</button><button data-v="people">재실</button><button data-v="violation">온도 이탈</button></div>
+</div></div>
+<div id="chartStatus" class="sub" role="status"></div>
+<div id="timeline" hidden>
+<div id="roomTools" hidden>
+<div id="roomStatus" class="sub" role="status"></div>
+<div class="flex" id="roomOptions" hidden>
+<div class="tools"><div class="seg" id="phase"><button data-phase="0">제어 전</button><button data-phase="1" class="active">제어 후</button></div>
+<label class="label">시각 이동 <input type="datetime-local" id="roomTime"></label></div>
+<button id="roomCSV">방별 온도 CSV 저장</button>
+</div></div>
+<div id="graph">
+<div id="axes" class="flex">
+<div class="tools">
+<label class="label" for="range">시간축</label>
+<select id="range"><option value="0">전체 기간</option><option value="7">7일</option><option value="1">1일</option><option value="0.5">12시간</option><option value="0.25">6시간</option><option value="hour">1시간</option><option id="customRange" value="custom" hidden>선택 구간</option></select>
+<button id="zoomOut" aria-label="시간축 축소" title="시간축 축소">−</button><button id="zoomIn" aria-label="시간축 확대" title="시간축 확대">＋</button>
+<small>그래프를 좌우로 드래그해 확대</small>
+</div>
+<form class="tools" id="yForm" novalidate>
+<span class="label" id="yLabel">세로축</span>
+<input id="yMin" type="number" step="any" aria-label="세로축 최솟값" placeholder="최소" required>
+<span aria-hidden="true">–</span>
+<input id="yMax" type="number" step="any" aria-label="세로축 최댓값" placeholder="최대" required>
+<button type="submit" id="applyY">적용</button>
+<button type="button" id="autoY" aria-pressed="true">자동</button>
+<button type="button" id="resetAxes">축 초기화</button>
+</form>
+</div>
+<div id="axisError" role="alert" hidden></div>
+<div class="flex charthead"><div id="legend"></div><div class="tools"><button id="previous" aria-label="이전 구간">‹</button><span id="dates"></span><button id="next" aria-label="다음 구간">›</button></div></div>
+<div id="plot"><canvas id="canvas" role="img" aria-label="스텝에 따른 지표 변화"></canvas><div id="selection" hidden></div><div id="tip" hidden></div></div>
+</div>
+<div class="stepper" id="transport">
+<div id="playback" class="tools" hidden>
+<button id="play" class="primary">▶ 재생</button>
+<select id="speed" aria-label="재생 속도">
+<option value="1">초당 1스텝</option><option value="2">초당 2스텝</option><option value="4" selected>초당 4스텝</option><option value="8">초당 8스텝</option><option value="16">초당 16스텝</option>
+</select></div>
+<button id="back" aria-label="이전 스텝">−</button><label>스텝 <input id="step" type="number" min="0" value="0"></label><button id="forward" aria-label="다음 스텝">+</button><input id="slider" type="range" min="0" aria-label="스텝 이동"><strong id="stamp"></strong></div>
+<div id="roomPanel" hidden>
+<div id="comfort" class="flex">
+<div class="tools"><span class="label">쾌적 온도 범위</span><strong id="comfortRange"></strong><small id="comfortNote"></small></div>
+<div id="comfortCounts" class="tools" title="선택한 시각의 방별 온도표 기준으로 재실 여부와 관계없이 집계합니다."></div>
+</div>
+<div class="flex"><div class="tools"><h3 id="roomTitle"></h3><div id="floorTabs" class="seg"></div></div>
+<div class="tools"><span class="label">온도 (°C)</span><div class="thermal"><span>≤16</span><span>19</span><span>22</span><span>25</span><span>≥28</span></div></div></div>
+<div id="floorMaps"></div>
+<div id="roomGrid"></div>
+<div class="flex roomFoot"><span id="roomExtremes"></span><span id="roomHover" class="label"></span></div>
+<p class="sub" id="mapNote"></p>
+</div>
+<div id="readout"></div>
+<div id="details" hidden><div class="flex"><h3>스텝 상세 기록</h3><button id="open">관측 · 행동 · 설비 보기</button></div>
+<div id="panel" hidden><div class="flex"><select id="table" aria-label="상세 데이터"><option value="zones">구역별 상태</option><option value="observations">관측 전후</option><option value="actions">제어 행동 및 장치 명령</option><option value="ahus">공조기 (AHU)</option><option value="vavs">공기량 조절기 (VAV)</option><option value="decisions">정책 판단</option><option value="transitions">보상 및 전환 지표</option></select><input id="search" type="search" placeholder="항목 검색" aria-label="항목 검색"></div><div id="record" class="scroll"></div></div></div>
+</div></section>
+<section class="card" id="list"><div class="flex"><h2>시나리오별 결과</h2><div class="tools"><select id="city" aria-label="기후 필터"></select><select id="state" aria-label="상태 필터"><option value="">모든 상태</option><option>완료</option><option>일부 저장</option><option>대기</option></select></div></div><div id="results" class="scroll"></div></section>
+<footer id="footer"></footer></div>
+</main>
+<script>const snapshot=/*DATA*/null;</script>
+<script>/*SCRIPT*/</script></body></html>

@@ -1,0 +1,29 @@
+# python make_scenario.py 실행 시 읽는 기본 설정
+seed: 100000
+weather: [atlanta_1]  # 여러 기후 예시 [denver_6, phoenix_5, singapore_8]
+
+# 연구 표본(예: 100062)은 thermal_selection.csv의 물성 6개를 자동으로 적용합니다.
+# 표본에 없는 seed와 CSV에 없는 항목은 아래 프리셋을 사용합니다.
+# medium_concrete, heavy_masonry, light_steel_frame, curtain_wall
+construction: medium_concrete
+
+# 항목별 우선순위는 --set > 아래 직접 입력값 > 연구 CSV > 프리셋입니다.
+# 아래 숫자는 medium_concrete의 기본값입니다.
+# 변경할 항목만 주석을 풀고 숫자를 수정하세요. 단위는 열전도율 W/(m·K), 밀도 kg/m³, 비열 J/(kg·K)입니다.
+materials:
+  # 외벽
+  # exterior_cv_conductivity: 0.21
+  # exterior_cv_density: 2200
+  # exterior_cv_heat_capacity: 910
+  # 내벽
+  # interior_wall_cv_conductivity: 0.5
+  # interior_wall_cv_density: 160
+  # interior_wall_cv_heat_capacity: 900
+  # 실내 공기
+  # interior_cv_conductivity: 50
+  # interior_cv_density: 1.2
+  # interior_cv_heat_capacity: 1005
+  # 실내 축열체
+  # interior_mass_cv_conductivity: 15
+  # interior_mass_cv_density: 23
+  # interior_mass_cv_heat_capacity: 1000
